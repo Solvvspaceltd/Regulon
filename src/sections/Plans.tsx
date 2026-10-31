@@ -148,8 +148,8 @@ export function Plans() {
                   <div className="mt-auto pt-8">
                     <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-on-ink">Pricing announced at launch</p>
                     <div className="mt-4">
-                      <MagneticButton href={audience === "organisation" ? app.signIn : "#join"} variant={gold ? "signal" : "ghost-paper"} arrow>
-                        {audience === "organisation" ? "Get started on Regulon" : "Join early access"}
+                      <MagneticButton href={audience === "organisation" ? app.quote : "#join"} variant={gold ? "signal" : "ghost-paper"} arrow>
+                        {audience === "organisation" ? "Request a quote" : "Join early access"}
                       </MagneticButton>
                     </div>
                   </div>

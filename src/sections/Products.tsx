@@ -148,11 +148,11 @@ export function Products() {
                 <li data-door-item className="flex gap-3"><Icon d={icons.shield} tone="signal" />Staff courses with Bronze, Silver and Gold certificates</li>
               </ul>
               <div data-door-item className="mt-auto flex flex-wrap gap-3 pt-4">
-                <MagneticButton href={app.signIn} variant="signal" arrow>
-                  Open Regulon
+                <MagneticButton href={app.quote} variant="signal" arrow>
+                  Request a quote
                 </MagneticButton>
-                <MagneticButton href="#join" variant="ghost-paper">
-                  Register for the pilot
+                <MagneticButton href={app.signIn} variant="ghost-paper">
+                  Sign in
                 </MagneticButton>
               </div>
             </InteractiveCard>

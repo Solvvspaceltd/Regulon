@@ -20,6 +20,8 @@ const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://regulon-prod-web.liv
 export const app = {
   url: appUrl,
   signIn: `${appUrl}/sign-in`,
+  /** Organisations get Regulon through a quote; SolvvSpace sets up the account once it's paid. */
+  quote: `${appUrl}/request-quote`,
 };
 
 export const navLinks = [

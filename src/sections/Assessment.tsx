@@ -5,7 +5,6 @@ import { app, band } from "@/lib/content";
 import {
   QUESTIONS,
   TITLES,
-  encodeAnswers,
   fixesFor,
   scoreOf,
 } from "@/lib/quick-check";
@@ -406,13 +405,11 @@ function FullReport({
       const res = await fetch(`${app.url}/api/quick-check`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          kind: "personal",
-          email,
-          answers,
-          updates: form.get("updates") === "on",
-          website: String(form.get("website") ?? ""),
-        }),
+        body: JSON.stringify(
+          mode === "personal"
+            ? { kind: "personal", email, answers, updates: form.get("updates") === "on", website: String(form.get("website") ?? "") }
+            : { kind: "organisation", email, orgName: String(form.get("orgName") ?? "").trim(), answers, website: String(form.get("website") ?? "") },
+        ),
       });
       if (res.ok) return setState({ kind: "sent", to: email });
       const body = (await res.json().catch(() => null)) as {
@@ -459,24 +456,7 @@ function FullReport({
         <LockedPreview />
       </div>
 
-      {mode === "organisation" ? (
-        <div className="mt-6">
-          <p className="max-w-[34rem] text-[15px] leading-relaxed text-soft-on-ink">
-            Create a free Regulon account for your organisation. Your answers
-            come with you, and the full report is waiting on your dashboard,
-            next to the complete IT controls audit.
-          </p>
-          <div className="mt-5">
-            <MagneticButton
-              href={`${app.url}/check#o=${encodeAnswers(answers)}`}
-              variant="signal"
-              arrow
-            >
-              Get the full report on Regulon
-            </MagneticButton>
-          </div>
-        </div>
-      ) : state.kind === "sent" ? (
+      {state.kind === "sent" ? (
         <p
           role="status"
           className="mt-6 rounded-2xl border border-signal/40 bg-signal/10 p-4 text-[15px] leading-relaxed"
@@ -486,11 +466,26 @@ function FullReport({
         </p>
       ) : (
         <form onSubmit={send} className="mt-6" noValidate={false}>
+          {mode === "organisation" ? (
+            <div className="mb-4">
+              <label htmlFor={`${id}-org`} className="block text-[14px] font-semibold">
+                Organisation
+              </label>
+              <input
+                id={`${id}-org`}
+                name="orgName"
+                required
+                maxLength={120}
+                autoComplete="organization"
+                className="mt-2 min-h-12 w-full rounded-full border border-paper/20 bg-ink/60 px-5 text-[15px] text-paper placeholder:text-muted-on-ink focus:border-signal focus:outline-none"
+              />
+            </div>
+          ) : null}
           <label
             htmlFor={`${id}-email`}
             className="block text-[14px] font-semibold"
           >
-            Email me the full report
+            {mode === "organisation" ? "Email the full report to" : "Email me the full report"}
           </label>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <input
@@ -500,7 +495,7 @@ function FullReport({
               required
               autoComplete="email"
               maxLength={254}
-              placeholder="you@example.com"
+              placeholder={mode === "organisation" ? "you@organisation.com" : "you@example.com"}
               className="min-h-12 min-w-0 flex-1 rounded-full border border-paper/20 bg-ink/60 px-5 text-[15px] text-paper placeholder:text-muted-on-ink focus:border-signal focus:outline-none"
             />
             <MagneticButton
@@ -522,24 +517,30 @@ function FullReport({
               <input name="website" tabIndex={-1} autoComplete="off" />
             </label>
           </div>
-          <label className="mt-4 flex cursor-pointer items-start gap-3 text-[14px] leading-relaxed text-soft-on-ink">
-            <input
-              name="updates"
-              type="checkbox"
-              className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-signal)]"
-            />
-            Also tell me when the Clocked app launches. Optional; one click to
-            stop.
-          </label>
+          {mode === "personal" ? (
+            <label className="mt-4 flex cursor-pointer items-start gap-3 text-[14px] leading-relaxed text-soft-on-ink">
+              <input
+                name="updates"
+                type="checkbox"
+                className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-signal)]"
+              />
+              Also tell me when the Clocked app launches. Optional; one click to
+              stop.
+            </label>
+          ) : (
+            <p className="mt-4 text-[14px] leading-relaxed text-soft-on-ink">
+              The report includes a link to request a quote for Regulon, with your answers attached.
+            </p>
+          )}
           {state.kind === "error" ? (
             <p role="alert" className="mt-4 text-[14px] text-signal">
               {state.message}
             </p>
           ) : null}
           <p className="mt-4 text-[12px] leading-relaxed text-muted-on-ink">
-            We use your email to send this report. Your answers and email are
-            kept in the UK for up to 12 months, or until the Clocked launch if
-            you ask to hear about it. See the{" "}
+            {mode === "personal"
+              ? "We use your email to send this report. Your answers and email are kept in the UK for up to 12 months, or until the Clocked launch if you ask to hear about it. See the "
+              : "We use your email to send this report. Your answers and email are kept in the UK for up to 12 months, or longer if you go on to request a quote. See the "}
             <a
               href={`${app.url}/legal/privacy`}
               className="underline underline-offset-2 hover:text-paper"
