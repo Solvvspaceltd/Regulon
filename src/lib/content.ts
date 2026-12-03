@@ -13,10 +13,10 @@ export const company = {
 };
 
 /**
- * The Ordanav platform for organisations. Set NEXT_PUBLIC_APP_URL at build
- * time once it moves to its own domain (for example https://app.ordanav.com).
+ * The Ordanav platform for organisations, on its own domain. NEXT_PUBLIC_APP_URL
+ * at build time overrides it (for a test copy of the platform, say).
  */
-const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://regulon-prod-web.livelymoss-d0005cec.uksouth.azurecontainerapps.io").replace(/\/$/, "");
+const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://app.ordanav.com").replace(/\/$/, "");
 export const app = {
   url: appUrl,
   signIn: `${appUrl}/sign-in`,
