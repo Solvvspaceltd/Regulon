@@ -5,7 +5,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { motion, mq } from "@/lib/motion";
 import { maskUp } from "@/lib/reveal";
 import { allLinks, company } from "@/lib/content";
-import { RegulonMark } from "@/components/Logo";
+import { OrdanavMark } from "@/components/Logo";
 
 /**
  * 09 · Footer
@@ -31,11 +31,11 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <RegulonMark tone="paper" />
-              <span className="font-display text-[20px] font-bold">Regulon</span>
+              <OrdanavMark tone="paper" />
+              <span className="font-display text-[20px] font-bold">Ordanav</span>
             </div>
             <p className="mt-4 max-w-[28rem] text-[15px] leading-relaxed text-soft-on-ink">
-              Clocked and Regulon are products of {company.legal}, {company.place}. Company No. {company.number}.
+              Clocked and Ordanav are products of {company.legal}, {company.place}. Company No. {company.number}.
             </p>
           </div>
           <nav aria-label="Footer">
@@ -79,7 +79,7 @@ export function SiteFooter() {
             data-wordmark
             className="font-display text-[clamp(88px,22vw,340px)] font-bold leading-[0.78] tracking-[-0.06em] text-paper"
           >
-            Regulon
+            Ordanav
           </p>
         </div>
         <p className="border-t border-paper/10 py-6 text-[13px] text-muted-on-ink">

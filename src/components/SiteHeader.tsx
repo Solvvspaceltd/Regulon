@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { allLinks, app, navLinks } from "@/lib/content";
 import { PlatformMenu } from "./PlatformMenu";
-import { RegulonWordmark } from "./Logo";
+import { OrdanavWordmark } from "./Logo";
 import { MagneticButton } from "./MagneticButton";
 import { getLenis } from "./SmoothScroll";
 
@@ -142,8 +142,8 @@ export function SiteHeader() {
         data-header
       >
         <div className="mx-auto flex h-[var(--header-h)] max-w-[1240px] items-center justify-between gap-4 px-[var(--gutter)]">
-          <a href="#top" aria-label="Regulon, back to top" data-intro-hide data-nav>
-            <RegulonWordmark tone={dark ? "paper" : "ink"} />
+          <a href="#top" aria-label="Ordanav, back to top" data-intro-hide data-nav>
+            <OrdanavWordmark tone={dark ? "paper" : "ink"} />
           </a>
 
           <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] lg:flex" data-intro-hide data-nav>

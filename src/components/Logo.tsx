@@ -1,7 +1,7 @@
 type MarkProps = { size?: number; tone?: "ink" | "paper"; className?: string };
 
-/** Regulon mark: a score ring three-quarters drawn. */
-export function RegulonMark({ size = 30, tone = "ink", className }: MarkProps) {
+/** Ordanav mark: a score ring three-quarters drawn. */
+export function OrdanavMark({ size = 30, tone = "ink", className }: MarkProps) {
   const track = tone === "ink" ? "var(--color-paper-3)" : "rgb(245 241 232 / 0.25)";
   return (
     <svg width={size} height={size} viewBox="0 0 30 30" aria-hidden="true" className={className}>
@@ -38,11 +38,11 @@ export function ClockedMark({ size = 30, tone = "ink", className }: MarkProps) {
   );
 }
 
-export function RegulonWordmark({ tone = "ink" }: { tone?: "ink" | "paper" }) {
+export function OrdanavWordmark({ tone = "ink" }: { tone?: "ink" | "paper" }) {
   return (
     <span className="flex items-center gap-2.5">
-      <RegulonMark tone={tone} />
-      <span className="font-display text-[22px] font-bold tracking-[-0.02em]">Regulon</span>
+      <OrdanavMark tone={tone} />
+      <span className="font-display text-[22px] font-bold tracking-[-0.02em]">Ordanav</span>
     </span>
   );
 }

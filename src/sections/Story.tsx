@@ -387,7 +387,7 @@ export function Story() {
   );
 
   return (
-    <section id="top" ref={root} data-theme="dark" aria-label="Regulon: how exposed is your digital world" className="relative text-paper">
+    <section id="top" ref={root} data-theme="dark" aria-label="Ordanav: how exposed is your digital world" className="relative text-paper">
       {/* ---------------- Intro (desktop scene, first visit) ---------------- */}
       {/* The veil sits behind the orb but above the backdrop, so the orb assembles in full light. */}
       <div data-loader data-l-veil className="pointer-events-none fixed inset-0 z-[1] hidden bg-ink/90 [.intro-pending_&]:block" aria-hidden="true" />
@@ -600,7 +600,7 @@ export function Story() {
               <p className="font-mono text-[13px] text-signal">06 · Your turn</p>
               <h2 className="mt-4 font-display text-[clamp(34px,min(4.2vw,7vh),64px)] font-bold leading-[0.98] tracking-[-0.04em]">See where you really stand.</h2>
               <p className="mx-auto mt-5 max-w-[30rem] text-[17px] leading-relaxed text-soft-on-ink">
-                Ten quick questions for you, or eight for your organisation. It&apos;s the first step of every Regulon training path.
+                Ten quick questions for you, or eight for your organisation. It&apos;s the first step of every Ordanav training path.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <AssessLink mode="personal" variant="signal" arrow>

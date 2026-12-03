@@ -39,7 +39,7 @@ const groups = [
     title: "Products and plans",
     items: [
       { href: "#products", icon: I.family, label: "Clocked for families", note: "The app for you and your household" },
-      { href: "#products", icon: I.org, label: "Regulon for organisations", note: "Human-risk score, simulations and reports" },
+      { href: "#products", icon: I.org, label: "Ordanav for organisations", note: "Human-risk score, simulations and reports" },
       { href: "#products", icon: I.mail, label: "Microsoft 365 integration", note: "Drills and reporting inside Outlook" },
       { href: "#plans", icon: I.plans, label: "Bronze, Silver, Gold", note: "Plans for families and organisations" },
     ],

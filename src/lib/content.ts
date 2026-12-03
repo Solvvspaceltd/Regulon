@@ -13,14 +13,14 @@ export const company = {
 };
 
 /**
- * The Regulon platform for organisations. Set NEXT_PUBLIC_APP_URL at build
- * time once it moves to its own domain (for example https://app.regulon.co.uk).
+ * The Ordanav platform for organisations. Set NEXT_PUBLIC_APP_URL at build
+ * time once it moves to its own domain (for example https://app.ordanav.com).
  */
 const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://regulon-prod-web.livelymoss-d0005cec.uksouth.azurecontainerapps.io").replace(/\/$/, "");
 export const app = {
   url: appUrl,
   signIn: `${appUrl}/sign-in`,
-  /** Organisations get Regulon through a quote; SolvvSpace sets up the account once it's paid. */
+  /** Organisations get Ordanav through a quote; SolvvSpace sets up the account once it's paid. */
   quote: `${appUrl}/request-quote`,
 };
 
@@ -171,7 +171,7 @@ export const journey = [
     n: "04",
     key: "certify",
     title: "Certify",
-    body: "Finish a training path and earn a Regulon certificate, with your score to show for it.",
+    body: "Finish a training path and earn a Ordanav certificate, with your score to show for it.",
     points: ["Personal and staff certificates", "Shareable, with your score and date", "Evidence for Cyber Essentials and funders"],
   },
 ];

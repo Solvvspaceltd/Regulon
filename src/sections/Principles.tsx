@@ -63,7 +63,7 @@ export function Principles() {
             className="mt-5 font-display text-[clamp(52px,6.4vw,104px)] font-bold leading-[0.9] tracking-[-0.05em]"
           />
           <p className="mt-7 max-w-[26rem] text-[17px] leading-relaxed text-soft-on-ink">
-            Security training only works when people trust it. These are the rules Regulon runs on, for families and
+            Security training only works when people trust it. These are the rules Ordanav runs on, for families and
             organisations alike.
           </p>
           <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-paper/12 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-on-ink">

@@ -58,7 +58,7 @@ type Props = {
 };
 
 /**
- * The Regulon dial: an instrument face with a sensor array, graduations and
+ * The Ordanav dial: an instrument face with a sensor array, graduations and
  * a crosshair, wrapped in the score arc. Purely presentational; motion is applied from outside through
  * the data-orb-* hooks, so the same element can move from the loader into
  * the hero and through every chapter without being recreated.

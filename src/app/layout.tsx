@@ -27,11 +27,11 @@ const plexMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Regulon · Human risk, measured",
+  title: "Ordanav · Human risk, measured",
   description:
-    "Security awareness told through real stories. Clocked protects you and your family; Regulon measures and improves human risk across your organisation.",
+    "Security awareness told through real stories. Clocked protects you and your family; Ordanav measures and improves human risk across your organisation.",
   openGraph: {
-    title: "Regulon · Human risk, measured",
+    title: "Ordanav · Human risk, measured",
     description: "One score. Three scales. Security awareness for families and organisations.",
     type: "website",
   },

@@ -131,7 +131,7 @@ export function Platform() {
               Finish the path. Earn the proof.
             </h3>
             <p className="mt-6 max-w-[30rem] text-[17px] leading-relaxed text-soft-on-ink">
-              Complete a training path and Regulon issues a certificate with your name, the path you finished and your final
+              Complete a training path and Ordanav issues a certificate with your name, the path you finished and your final
               score. For families it&apos;s a milestone worth sharing. For organisations it&apos;s evidence that every
               member of staff was trained, ready for auditors, insurers and funders.
             </p>

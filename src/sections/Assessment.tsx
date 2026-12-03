@@ -33,7 +33,7 @@ const SETS: Record<AssessMode, { intro: string; time: string; who: string }> = {
  * A real, short assessment. The score is computed in the browser from the
  * visitor's own answers and shown straight away. The full report (score by
  * area and every fix) is gated: the personal assessment emails it, the
- * organisational one carries the answers into a Regulon account. Nothing is
+ * organisational one carries the answers into a Ordanav account. Nothing is
  * sent until the visitor asks for that report.
  */
 export function Assessment() {
@@ -381,7 +381,7 @@ type SendState =
 
 /**
  * The gate. Personal: email and consent, then the platform emails the
- * report. Organisation: the answers travel to Regulon in the link's fragment
+ * report. Organisation: the answers travel to Ordanav in the link's fragment
  * (never sent to a server as part of the URL) and are saved to the account.
  */
 function FullReport({
@@ -425,7 +425,7 @@ function FullReport({
       setState({
         kind: "error",
         message:
-          "We couldn't reach Regulon. Check your connection and try again.",
+          "We couldn't reach Ordanav. Check your connection and try again.",
       });
     }
   }
@@ -529,7 +529,7 @@ function FullReport({
             </label>
           ) : (
             <p className="mt-4 text-[14px] leading-relaxed text-soft-on-ink">
-              The report includes a link to request a quote for Regulon, with your answers attached.
+              The report includes a link to request a quote for Ordanav, with your answers attached.
             </p>
           )}
           {state.kind === "error" ? (

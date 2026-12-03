@@ -126,7 +126,7 @@ export function Join() {
         <p className="mx-auto mt-6 max-w-[34rem] text-[18px] leading-relaxed text-muted">
           {audience === "family"
             ? "Leave your email and we'll tell you the day Clocked lands on iOS and Android."
-            : "Leave your work email and we'll invite your organisation to the Regulon pilot."}
+            : "Leave your work email and we'll invite your organisation to the Ordanav pilot."}
         </p>
 
         {status.kind === "success" ? (

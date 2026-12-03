@@ -1,6 +1,6 @@
-# Regulon — marketing site
+# Ordanav — marketing site
 
-The public site for **Regulon** (human-risk platform for organisations) and **Clocked** (the consumer app, powered by Regulon), products of SolvvSpace Limited.
+The public site for **Ordanav** (security governance and human-risk platform for organisations) and **Clocked** (the consumer app, powered by Ordanav), products of SolvvSpace Limited.
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP 3 + ScrollTrigger · Lenis
 
@@ -35,7 +35,7 @@ Single long-form page, built as one continuous interface. Every nav link is an i
 | 02–06 | Story | `#story` | Footprint → assessment → score → risks → actions → call to action, one continuous visual |
 | 07 | Self-assessment | `#assess` | Step one of every training path: personal (10 questions) or organisation (8) |
 | 08 | Platform | `#platform` | Assess → Learn → Practise → Certify, then the certificate |
-| 09 | Products | `#products` | Two doors: Clocked and Regulon |
+| 09 | Products | `#products` | Two doors: Clocked and Ordanav |
 | 10 | Plans | `#plans` | Bronze, Silver, Gold for families and organisations (**draft contents, no prices yet**) |
 | 11 | Principles | `#principles` | Trust: disclosed drills, earned scores, personal stays personal |
 | 12 | Early access | `#join` | Conversion |

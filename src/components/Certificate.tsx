@@ -1,8 +1,8 @@
 import { Orb } from "./Orb";
-import { RegulonMark } from "./Logo";
+import { OrdanavMark } from "./Logo";
 
 /**
- * The Regulon certificate, issued when someone completes a training path.
+ * The Ordanav certificate, issued when someone completes a training path.
  * Shown with example details; the real one carries the person's name,
  * path, score and date.
  */
@@ -10,7 +10,7 @@ export function Certificate({ className = "" }: { className?: string }) {
   return (
     <figure
       className={`relative overflow-hidden rounded-[22px] bg-paper p-2 text-ink shadow-[0_50px_100px_-30px_rgb(0_0_0/0.7)] ${className}`}
-      aria-label="Example Regulon certificate of completion"
+      aria-label="Example Ordanav certificate of completion"
     >
       <div className="relative rounded-[16px] border border-ink/15 px-8 pb-8 pt-7 sm:px-10">
         {/* Fine guilloche-style rings, drawn in the background */}
@@ -22,8 +22,8 @@ export function Certificate({ className = "" }: { className?: string }) {
 
         <div className="relative flex items-center justify-between">
           <span className="flex items-center gap-2">
-            <RegulonMark size={24} />
-            <span className="font-display text-[17px] font-bold tracking-[-0.02em]">Regulon</span>
+            <OrdanavMark size={24} />
+            <span className="font-display text-[17px] font-bold tracking-[-0.02em]">Ordanav</span>
           </span>
           <span className="rounded-full border border-ink/20 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Example</span>
         </div>

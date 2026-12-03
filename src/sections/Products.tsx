@@ -7,7 +7,7 @@ import { revealUp } from "@/lib/reveal";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { InteractiveCard } from "@/components/InteractiveCard";
 import { MagneticButton } from "@/components/MagneticButton";
-import { ClockedMark, RegulonMark } from "@/components/Logo";
+import { ClockedMark, OrdanavMark } from "@/components/Logo";
 import { app } from "@/lib/content";
 
 function Icon({ d, tone }: { d: string[]; tone: "deep" | "signal" }) {
@@ -102,7 +102,7 @@ export function Products() {
               <div data-door-item className="flex flex-wrap items-center gap-3">
                 <ClockedMark size={34} />
                 <span className="font-display text-[34px] font-bold tracking-[-0.03em]">Clocked</span>
-                <span className="text-[12px] text-muted">powered by Regulon</span>
+                <span className="text-[12px] text-muted">powered by Ordanav</span>
               </div>
               <h3 data-door-item id="clocked-title" className="font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em]">
                 For you and your family
@@ -123,19 +123,19 @@ export function Products() {
             </InteractiveCard>
           </div>
 
-          {/* Regulon */}
+          {/* Ordanav */}
           <div data-door>
             <InteractiveCard
-              id="regulon"
-              labelledBy="regulon-title"
+              id="ordanav"
+              labelledBy="ordanav-title"
               className="flex h-full flex-col gap-6 rounded-[var(--radius-card)] border border-paper/12 bg-ink-2/80 p-8 text-paper backdrop-blur-md sm:p-12"
             >
               <div data-door-item className="flex flex-wrap items-center gap-3">
-                <RegulonMark size={34} tone="paper" />
-                <span className="font-display text-[34px] font-bold tracking-[-0.03em]">Regulon</span>
+                <OrdanavMark size={34} tone="paper" />
+                <span className="font-display text-[34px] font-bold tracking-[-0.03em]">Ordanav</span>
                 <span className="text-[12px] text-muted-on-ink">Awareness</span>
               </div>
-              <h3 data-door-item id="regulon-title" className="font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em]">
+              <h3 data-door-item id="ordanav-title" className="font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.02em]">
                 For your organisation
               </h3>
               <p data-door-item className="text-[17px] leading-relaxed text-soft-on-ink">
