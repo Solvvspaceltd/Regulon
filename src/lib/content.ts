@@ -1,281 +1,225 @@
 /**
  * Site content in one place.
- * Anything marked `example` is illustrative and is labelled as such wherever
- * it renders. Real scores only ever come from the self-assessment, computed
- * from the visitor's own answers.
+ *
+ * Everything here describes what the Ordanav platform does today. The
+ * figures in tiles and the board report are an illustrative organisation,
+ * labelled as an example wherever they appear. Real scores only ever come
+ * from the readiness check, worked out from the visitor's own answers.
+ *
+ * Plan contents must match the platform: src/server/training/plans.ts,
+ * src/server/training/catalogue.ts and src/server/security/modules.ts.
  */
 
 export const company = {
   legal: "SolvvSpace Limited",
-  place: "Bedford, England",
   number: "16153942",
+  address: "55 Barkers Lane, Bedford, MK41 9ST",
+  ico: "ZB939060",
+  email: "admin@solvvspace.com",
   year: 2026,
 };
 
 /**
- * The Ordanav platform for organisations, on its own domain. NEXT_PUBLIC_APP_URL
- * at build time overrides it (for a test copy of the platform, say).
+ * The Ordanav platform, on its own domain. NEXT_PUBLIC_APP_URL at build time
+ * overrides it (for a test copy of the platform, say). The legal documents
+ * live there, because the platform records which version each person agreed to.
  */
 const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://app.ordanav.com").replace(/\/$/, "");
 export const app = {
   url: appUrl,
   signIn: `${appUrl}/sign-in`,
-  /** Organisations get Ordanav through a quote; SolvvSpace sets up the account once it's paid. */
   quote: `${appUrl}/request-quote`,
+  privacy: `${appUrl}/legal/privacy`,
+  terms: `${appUrl}/legal/terms`,
+  processing: `${appUrl}/legal/processing`,
 };
 
 export const navLinks = [
-  { id: "story", label: "How it works" },
   { id: "platform", label: "Platform" },
+  { id: "report", label: "Board report" },
   { id: "plans", label: "Plans" },
-  { id: "assess", label: "Check your security" },
-];
-
-/** Every section, for the footer and mobile menu. */
-export const allLinks = [
-  { id: "story", label: "How it works" },
-  { id: "assess", label: "Check your security" },
-  { id: "platform", label: "Platform" },
-  { id: "products", label: "Products" },
-  { id: "plans", label: "Plans" },
-  { id: "principles", label: "Principles" },
-];
-
-export const hero = {
-  eyebrow: "Human risk, measured",
-  headline: ["How exposed is your digital world?"],
-  body: "Understand your digital security exposure, identify potential risks and take practical steps towards stronger protection.",
-  primary: "Check My Security",
-  secondary: "Assess My Organisation",
-};
-
-/* ------------------------------------------------------------------ */
-/* Story chapters. One set of six elements travels through every       */
-/* chapter: footprint node → assessment row → (score) → risk card →    */
-/* checklist item.                                                     */
-/* ------------------------------------------------------------------ */
-
-export type StoryItem = {
-  key: string;
-  label: string;
-  /** Short footprint label (chapter 1) */
-  node: string;
-  /** Example value for rows/cards, 0–100 */
-  value: number;
-  /** Checklist action (chapter 5) */
-  action: string;
-};
-
-export const storyItems: StoryItem[] = [
-  { key: "accounts", label: "Accounts", node: "Email & accounts", value: 62, action: "Turn on two-step verification" },
-  { key: "passwords", label: "Passwords", node: "Passwords", value: 48, action: "Move to a password manager" },
-  { key: "messages", label: "Messages", node: "Texts & chats", value: 71, action: "Go direct, never through the link" },
-  { key: "calls", label: "Calls", node: "Phone calls", value: 66, action: "Hang up, call back on a number you know" },
-  { key: "devices", label: "Devices", node: "Phones & Wi-Fi", value: 79, action: "Switch on automatic updates" },
-  { key: "family", label: "Family", node: "Family & home", value: 55, action: "Agree a family check-in word" },
-];
-
-export const chapters = [
-  {
-    id: "footprint",
-    index: "01",
-    label: "Your footprint",
-    title: "It starts with everything you're connected to.",
-    body: "Accounts, messages, calls, devices and the people you share a home with. Each one is a way in, and most people never see the whole picture.",
-  },
-  {
-    id: "assessment",
-    index: "02",
-    label: "The assessment",
-    title: "We look at how each one is protected.",
-    body: "A short, guided set of questions about your habits and settings. No scanning, no installs, nothing checked without your say-so.",
-  },
-  {
-    id: "score",
-    index: "03",
-    label: "One score",
-    title: "One score. Three scales.",
-    body: "The same measure for you, your household and everyone you employ, so progress means the same thing at every level.",
-  },
-  {
-    id: "risks",
-    index: "04",
-    label: "Your risks",
-    title: "Then it shows you exactly where you're exposed.",
-    body: "Your score breaks down by area, so you know which gaps matter most instead of worrying about everything at once.",
-  },
-  {
-    id: "actions",
-    index: "05",
-    label: "What to do",
-    title: "And turns it into a short list of things to fix.",
-    body: "Plain steps, in order of impact. Each one you complete moves your score, and real stories make sure the habit sticks.",
-  },
-] as const;
-
-/* ------------------------------------------------------------------ */
-/* Self-assessment                                                     */
-/* ------------------------------------------------------------------ */
-
-export { band, orgQuestions, personalQuestions, type Option, type Question } from "./quick-check";
-
-/* ------------------------------------------------------------------ */
-/* Products and principles                                             */
-/* ------------------------------------------------------------------ */
-
-export const principles = [
-  {
-    title: "Every drill is disclosed.",
-    body: "People opt in and know practice is coming. Trust is how the lesson lands.",
-    rule: "Opt-in recorded before any practice is sent",
-  },
-  {
-    title: "Every score is earned.",
-    body: "Scores come from real answers and real results, never from guesswork or a scare tactic.",
-    rule: "Calculated only from what you tell us and what you do",
-  },
-  {
-    title: "Personal stays personal.",
-    body: "An employer sees training results. Never your own messages, and never your family.",
-    rule: "Organisation views show training progress only",
-  },
+  { id: "check", label: "Readiness check" },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Training path: the self-assessment is step one                      */
+/* The example organisation shown in the hero and the board report.    */
 /* ------------------------------------------------------------------ */
 
-export const journey = [
-  {
-    n: "01",
-    key: "assess",
-    title: "Assess",
-    body: "Every path starts with the self-assessment. It sets your baseline and decides what you learn first.",
-    points: ["Ten questions for you, eight for organisations", "An indicative score and your top fixes", "Retake it any time to see progress"],
-  },
-  {
-    n: "02",
-    key: "learn",
-    title: "Learn",
-    body: "Short, real stories about how scams actually unfolded, matched to your weakest areas.",
-    points: ["Minutes, not hours", "Tailored to your assessment", "Written for every age in a household"],
-  },
-  {
-    n: "03",
-    key: "practise",
-    title: "Practise",
-    body: "Disclosed drills in the channels scams really use. Everyone opts in before anything is sent.",
-    points: ["Email, text and call scenarios", "An instant explanation, never a telling-off", "Follow-up stories for anything missed"],
-  },
-  {
-    n: "04",
-    key: "certify",
-    title: "Certify",
-    body: "Finish a training path and earn a Ordanav certificate, with your score to show for it.",
-    points: ["Personal and staff certificates", "Shareable, with your score and date", "Evidence for Cyber Essentials and funders"],
-  },
-];
+export const report = {
+  title: "Board report",
+  period: "Quarter to 31 December",
+  rows: [
+    { label: "IT controls met", value: "31 of 38", tone: "plain" },
+    { label: "Staff holding Foundation", value: "84%", tone: "plain" },
+    { label: "Suspicious emails reported", value: "12 this month", tone: "plain" },
+    { label: "Incident plan last tested", value: "3 October", tone: "plain" },
+    { label: "Risks above appetite", value: "2", tone: "signal" },
+    { label: "Policies due for review", value: "1", tone: "plain" },
+    { label: "Continuity actions open", value: "2", tone: "plain" },
+  ],
+} as const;
 
-/* ------------------------------------------------------------------ */
-/* Plans (DRAFT: contents to confirm, prices announced at launch)      */
-/* ------------------------------------------------------------------ */
-
-export type Tier = {
-  key: "bronze" | "silver" | "gold";
-  name: string;
-  /** Ring colour for the tier medal. */
-  metal: string;
-  title: string;
-  who: string;
-  inherits?: string;
-  features: string[];
-};
-
-export const plans: Record<"family" | "organisation", Tier[]> = {
-  family: [
+/** The full report, as it appears in its own section. */
+export const fullReport = {
+  sections: [
     {
-      key: "bronze",
-      name: "Bronze",
-      metal: "#c58a5a",
-      title: "Start",
-      who: "For one person getting started.",
-      features: [
-        "Self-assessment and personal score",
-        "Starter library of real scam stories",
-        "Check a text, number or link",
-        "Certificate when you complete a path",
-      ],
+      area: "IT controls audit",
+      status: "31 of 38 controls met. Reviewed by SolvvSpace in November.",
+      actions: ["Apply critical updates within 14 days", "Turn on MFA for the two remaining shared mailboxes"],
+      tone: "signal",
     },
     {
-      key: "silver",
-      name: "Silver",
-      metal: "#c9d2d8",
-      title: "Household",
-      who: "For the people you share a home with.",
-      inherits: "Everything in Bronze, plus",
-      features: [
-        "Up to [5] family members",
-        "The full story library, for every age",
-        "Disclosed practice drills",
-        "A household score, shared by choice",
-      ],
+      area: "People",
+      status: "84% of staff hold a current Foundation certificate. Finance has the Finance and payments track due on 24 December.",
+      actions: ["Chase six overdue new starters"],
+      tone: "calm",
     },
     {
-      key: "gold",
-      name: "Gold",
-      metal: "#e8bd6a",
-      title: "Protected household",
-      who: "For families who want every layer.",
-      inherits: "Everything in Silver, plus",
-      features: [
-        "Alerts as new scams emerge",
-        "Family check-in word and call-back rules",
-        "Call and text filtering where your phone allows",
-        "Priority support",
-      ],
+      area: "Phishing",
+      status: "12 suspicious emails reported this month, all checked within the hour. One was a real attempt to divert a supplier payment, and was stopped.",
+      actions: [],
+      tone: "calm",
+    },
+    {
+      area: "Risk",
+      status: "14 risks on the register. Two sit above the appetite the board agreed: supplier payment fraud and an unsupported finance server.",
+      actions: ["Decide whether to fund replacing the finance server this quarter"],
+      tone: "alarm",
+    },
+    {
+      area: "Incidents and continuity",
+      status: "Incident plan tested on 3 October. Payroll can be back within 24 hours; two recovery actions are still open.",
+      actions: [],
+      tone: "calm",
     },
   ],
-  organisation: [
-    {
-      key: "bronze",
-      name: "Bronze",
-      metal: "#c58a5a",
-      title: "Awareness",
-      who: "For small teams starting out.",
-      features: [
-        "Organisation self-assessment",
-        "Story-based training for every member of staff",
-        "Staff certificates on completion",
-        "A simple progress dashboard",
-      ],
-    },
-    {
-      key: "silver",
-      name: "Silver",
-      metal: "#c9d2d8",
-      title: "Simulate",
-      who: "For organisations ready to test, not just teach.",
-      inherits: "Everything in Bronze, plus",
-      features: [
-        "Disclosed phishing simulations in Microsoft 365",
-        "Human-risk score by team",
-        "Report-phish button in Outlook",
-        "Automatic follow-up training",
-      ],
-    },
-    {
-      key: "gold",
-      name: "Gold",
-      metal: "#e8bd6a",
-      title: "Govern",
-      who: "For organisations that answer to auditors and funders.",
-      inherits: "Everything in Silver, plus",
-      features: [
-        "Clocked for staff: text, chat and call scenarios",
-        "Response playbooks when scores drop",
-        "Cyber Essentials and funder-ready reports",
-        "Microsoft Entra ID sync and single sign-on",
-      ],
-    },
-  ],
-};
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* The platform, feature by feature.                                   */
+/* ------------------------------------------------------------------ */
+
+export const features = {
+  audit: {
+    name: "IT audit controls",
+    title: "An IT controls audit with evidence behind every answer.",
+    body: "Your team works through the controls section by section, attaching policies and screenshots as they go. SolvvSpace reviews it with you, scores it, and publishes the actions that matter most.",
+    points: [
+      "Access, backups, patching, devices, incidents, suppliers and more",
+      "Evidence files kept in the United Kingdom",
+      "Reviewed and scored by SolvvSpace, not just a self-assessment",
+      "Actions carried straight into your board report",
+    ],
+  },
+  training: {
+    name: "Security awareness training",
+    title: "Training built on real situations, with certificates that mean something.",
+    body: "Short courses with exercises: spot the warning signs in an email, choose what to do when the chief executive calls. Each level ends in a checkpoint and a yearly certificate.",
+    points: [
+      "Foundation, Practitioner and Advanced levels",
+      "Role tracks for finance, HR, leaders, IT administrators and developers",
+      "Required training by department, with due dates and reminders",
+      "Team progress your managers can see at a glance",
+    ],
+  },
+  phishing: {
+    name: "Phishing reports",
+    title: "One button in Outlook. Every report checked, and every reporter thanked.",
+    body: "Staff report a suspicious email from Outlook in one click. Ordanav checks it, tells them what it found and why, and gives your admins one place to deal with it, or to turn it into an incident.",
+    points: [
+      "Ordanav for Outlook, on desktop, web and mobile",
+      "An instant verdict with the warning signs explained",
+      "Admins triage reports and warn the organisation",
+    ],
+    soon: "Phishing simulations, with a lesson for anyone who clicks: coming in 2027.",
+  },
+  governance: {
+    name: "Governance",
+    title: "Who is responsible, which policies apply, and how much risk you'll accept.",
+    body: "A security charter, named roles, policies with review dates, and a risk appetite agreed by your board. The things an auditor or funder asks for first, in one place.",
+    points: ["Charter and named roles", "Policies with owners and review dates", "Risk appetite agreed by leadership"],
+  },
+  incidents: {
+    name: "Incidents",
+    title: "When something goes wrong, a plan that tells everyone what to do.",
+    body: "Step-by-step playbooks for the incidents that hit organisations most, a timeline of every decision, and the 72-hour clock for telling the ICO when personal data is involved.",
+    points: ["Playbooks for phishing, ransomware, lost devices and more", "The ICO 72-hour clock", "Tabletop exercises to test the plan"],
+  },
+  risk: {
+    name: "Risks and continuity",
+    title: "Risks scored against your appetite, and a plan to keep going.",
+    body: "A risk register that shows which risks sit above what your board will accept, and a continuity plan built from how quickly each service needs to be back.",
+    points: ["Risk register with the money view", "Business impact analysis and recovery objectives", "Continuity plan and tests"],
+  },
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Readiness check                                                     */
+/* ------------------------------------------------------------------ */
+
+export { band, orgQuestions, type Option, type Question } from "./quick-check";
+
+/* ------------------------------------------------------------------ */
+/* How it starts: a real sequence, so it's numbered.                   */
+/* ------------------------------------------------------------------ */
+
+export const startSteps = [
+  { title: "Request a quote", body: "Tell us about your organisation. SolvvSpace replies with a quote for your size and plan, usually within two working days." },
+  { title: "Pay the invoice", body: "By bank transfer. As soon as payment arrives, we set up your organisation and send you a link to sign in." },
+  { title: "Invite your team", body: "Add people and departments, choose the training each one needs, and give staff the Outlook add-in." },
+  { title: "Audit, review, report", body: "Complete the audit, SolvvSpace reviews it with you, and your board report stays current from then on." },
+];
+
+/* ------------------------------------------------------------------ */
+/* Plans. Prices are by quote.                                         */
+/* ------------------------------------------------------------------ */
+
+export type PlanKey = "bronze" | "silver" | "gold";
+
+export const plans: { key: PlanKey; name: string; who: string }[] = [
+  { key: "bronze", name: "Bronze", who: "Getting the basics on record" },
+  { key: "silver", name: "Silver", who: "Good habits across every team and role" },
+  { key: "gold", name: "Gold", who: "Reporting to a board, auditors or funders" },
+];
+
+export const planRows: { group: string; rows: { label: string; on: PlanKey[] }[] }[] = [
+  {
+    group: "Assess",
+    rows: [
+      { label: "IT controls audit, reviewed and scored by SolvvSpace", on: ["bronze", "silver", "gold"] },
+      { label: "Evidence uploads, held in the UK", on: ["bronze", "silver", "gold"] },
+    ],
+  },
+  {
+    group: "People",
+    rows: [
+      { label: "Foundation level: 8 courses and a certificate", on: ["bronze", "silver", "gold"] },
+      { label: "Practitioner level: 8 courses and a certificate", on: ["silver", "gold"] },
+      { label: "Role tracks: finance, HR, leaders, IT administrators, developers", on: ["silver", "gold"] },
+      { label: "Advanced level: 4 courses and a certificate", on: ["gold"] },
+      { label: "Required training by department, due dates and reminders", on: ["bronze", "silver", "gold"] },
+      { label: "Ordanav for Outlook: report suspicious emails", on: ["bronze", "silver", "gold"] },
+    ],
+  },
+  {
+    group: "Govern and respond",
+    rows: [
+      { label: "Governance: charter, roles, policies and risk appetite", on: ["gold"] },
+      { label: "Board report", on: ["gold"] },
+      { label: "Risk register scored against your appetite", on: ["gold"] },
+      { label: "Incident response, the ICO clock and tabletop exercises", on: ["gold"] },
+      { label: "Business continuity: impact analysis, plan and tests", on: ["gold"] },
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Your data                                                            */
+/* ------------------------------------------------------------------ */
+
+export const trust = [
+  { title: "Held in the United Kingdom", body: "Your organisation's records, evidence and reported emails are stored in the UK, backups included." },
+  { title: "SolvvSpace sees only what you send", body: "Your audit once you submit it, and a reported email only if an admin sends it to us." },
+  { title: "Reported emails don't linger", body: "The email and its contents are deleted after 90 days. Who reported it, when, and the outcome remain." },
+  { title: "No passwords to steal", body: "People sign in with a one-time code to their work email, or their Microsoft account." },
+];

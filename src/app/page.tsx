@@ -1,29 +1,23 @@
-import { Backdrop } from "@/components/Backdrop";
 import { SiteHeader } from "@/components/SiteHeader";
-import { SmoothScroll } from "@/components/SmoothScroll";
-import { Story } from "@/sections/Story";
-import { Assessment } from "@/sections/Assessment";
+import { Hero } from "@/sections/Hero";
+import { BoardReport } from "@/sections/BoardReport";
 import { Platform } from "@/sections/Platform";
-import { Products } from "@/sections/Products";
+import { Assessment } from "@/sections/Assessment";
 import { Plans } from "@/sections/Plans";
-import { Principles } from "@/sections/Principles";
-import { Join } from "@/sections/Join";
+import { Start } from "@/sections/Start";
 import { SiteFooter } from "@/sections/SiteFooter";
 
 export default function Home() {
   return (
     <>
-      <Backdrop />
-      <SmoothScroll />
       <SiteHeader />
       <main id="main">
-        <Story />
-        <Assessment />
+        <Hero />
+        <BoardReport />
         <Platform />
-        <Products />
+        <Assessment />
         <Plans />
-        <Principles />
-        <Join />
+        <Start />
       </main>
       <SiteFooter />
     </>

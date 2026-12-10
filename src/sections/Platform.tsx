@@ -1,148 +1,245 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
-import { mq } from "@/lib/motion";
-import { revealUp } from "@/lib/reveal";
-import { journey } from "@/lib/content";
-import { AnimatedHeading } from "@/components/AnimatedHeading";
-import { Certificate } from "@/components/Certificate";
-import { InteractiveCard } from "@/components/InteractiveCard";
-import { AssessLink } from "@/components/AssessLink";
+import { useEffect, useState } from "react";
+import { features } from "@/lib/content";
+import { SpotEmail } from "./SpotEmail";
 
-const ICONS: Record<string, string[]> = {
-  assess: ["M12 21a9 9 0 100-18 9 9 0 000 18z", "M12 12l4-4", "M12 7v1M7 12h1M16.5 12h.5"],
-  learn: ["M4 5h11a3 3 0 013 3v11H7a3 3 0 01-3-3z", "M8 9h6", "M8 13h4"],
-  practise: ["M4 6h16v10H8l-4 4z", "M9 11l2 2 4-4"],
-  certify: ["M12 15a5 5 0 100-10 5 5 0 000 10z", "M9 14l-2 7 5-3 5 3-2-7"],
-};
-
-function LineIcon({ d }: { d: string[] }) {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {d.map((p, i) => (
-        <path key={i} d={p} />
-      ))}
-    </svg>
-  );
-}
+type Key = keyof typeof features;
+const ORDER: Key[] = ["audit", "training", "phishing", "governance", "incidents", "risk"];
 
 /**
- * 08 · The platform: Assess → Learn → Practise → Certify.
- * Centred heading; the four stations sit on a light trail that draws in step
- * with scroll, alternating high and low. Then the certificate, shown on the
- * left with the copy on the right.
+ * The platform, one feature at a time. On wide screens a contents list
+ * stays beside the features and follows the reader; each feature carries
+ * the same navy name band as its tile in the hero.
  */
 export function Platform() {
-  const root = useRef<HTMLElement>(null);
+  const [active, setActive] = useState<Key>("audit");
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(mq.motion, () => {
-        const path = root.current!.querySelector<SVGPathElement>("[data-trail]");
-        if (path) {
-          const len = path.getTotalLength();
-          gsap.fromTo(
-            path,
-            { strokeDasharray: len, strokeDashoffset: len },
-            {
-              strokeDashoffset: 0,
-              ease: "none",
-              scrollTrigger: { trigger: "[data-journey]", start: "top 75%", end: "bottom 60%", scrub: 0.5 },
-            },
-          );
-        }
-        gsap.utils.toArray<HTMLElement>("[data-station]").forEach((st) =>
-          revealUp(st.querySelectorAll("[data-station-item]"), st, { distance: 26, stagger: 0.07, start: "top 85%" }),
-        );
-        revealUp(root.current!.querySelectorAll("[data-cert-copy] > *"), root.current!.querySelector("[data-cert]"), { stagger: 0.08 });
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
+  useEffect(() => {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActive(hit.target.id.replace("f-", "") as Key);
+      },
+      { rootMargin: "-30% 0px -55% 0px" },
+    );
+    ORDER.forEach((k) => {
+      const el = document.getElementById(`f-${k}`);
+      if (el) seen.observe(el);
+    });
+    return () => seen.disconnect();
+  }, []);
 
   return (
-    <section id="platform" ref={root} data-theme="dark" aria-labelledby="platform-title" className="px-[var(--gutter)] py-[var(--section-y)] text-paper">
+    <section id="platform" aria-labelledby="platform-title" className="px-[var(--gutter)] py-[var(--section-y)]">
       <div className="mx-auto max-w-[1240px]">
-        {/* Centred heading */}
-        <div className="mx-auto max-w-[760px] text-center">
-          <p className="font-mono text-[13px] uppercase tracking-[0.1em] text-signal">The platform</p>
-          <AnimatedHeading
-            id="platform-title"
-            lines={["Assess. Learn.", "Practise. Certify."]}
-            className="mt-5 font-display text-[clamp(40px,5.4vw,80px)] font-bold leading-[0.95] tracking-[-0.045em]"
-          />
-          <p className="mx-auto mt-6 max-w-[34rem] text-[17px] leading-relaxed text-soft-on-ink">
-            One training path for a person, a household or a whole organisation. The self-assessment is always step one, so
-            everything after it is about your real gaps.
-          </p>
-        </div>
+        <h2 id="platform-title" className="h-section max-w-[20ch]">
+          Six parts of one practice, sharing one set of records.
+        </h2>
+        <p className="lede mt-5">A training gap shows up in the board report. A reported email becomes an incident in one step. A risk links to the control that reduces it.</p>
 
-        {/* Journey along a light trail */}
-        <div data-journey className="relative mt-20">
-          <svg aria-hidden="true" viewBox="0 0 1200 260" preserveAspectRatio="none" className="absolute inset-x-0 top-[38px] hidden h-[260px] w-full lg:block">
-            <defs>
-              <linearGradient id="journey-trail" x1="0" x2="1">
-                <stop offset="0" stopColor="#f0a04b" stopOpacity="0.15" />
-                <stop offset="0.5" stopColor="#f0a04b" stopOpacity="0.9" />
-                <stop offset="1" stopColor="#ffd29a" stopOpacity="0.5" />
-              </linearGradient>
-            </defs>
-            <path d="M0 0 L37 0 C 185 0, 185 160, 333 160 S 481 0, 629 0 S 777 160, 925 160 L 1200 160" fill="none" stroke="rgb(245 241 232 / 0.08)" strokeWidth="2" />
-            <path data-trail d="M0 0 L37 0 C 185 0, 185 160, 333 160 S 481 0, 629 0 S 777 160, 925 160 L 1200 160" fill="none" stroke="url(#journey-trail)" strokeWidth="2" />
-          </svg>
+        <div className="mt-14 grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
+          <nav aria-label="Platform contents" className="hidden lg:block">
+            <ol className="sticky top-[calc(var(--header-h)+2rem)] grid gap-1">
+              {ORDER.map((k) => (
+                <li key={k}>
+                  <a
+                    href={`#f-${k}`}
+                    aria-current={active === k ? "true" : undefined}
+                    className={`block rounded-lg px-3 py-2 text-[15px] transition-colors ${active === k ? "bg-ink text-white" : "text-body hover:bg-surface"}`}
+                  >
+                    {features[k].name}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-          <ol className="relative grid gap-12 lg:grid-cols-4 lg:gap-6">
-            {journey.map((s, i) => (
-              <li key={s.key} data-station className={`relative ${i % 2 === 1 ? "lg:mt-40" : ""}`}>
-                <div data-station-item className="flex items-center gap-4">
-                  <span className="relative flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-full border border-signal/40 bg-ink-2/80 text-signal shadow-[0_0_40px_rgb(240_160_75/0.18)] backdrop-blur">
-                    <LineIcon d={ICONS[s.key]} />
-                    <span className="absolute -right-1 -top-1 rounded-full bg-signal px-1.5 font-mono text-[10px] font-semibold text-ink">{s.n}</span>
-                  </span>
-                  <h3 className="font-display text-[30px] font-semibold tracking-[-0.025em]">{s.title}</h3>
-                </div>
-                <p data-station-item className="mt-5 max-w-[24rem] text-[16px] leading-relaxed text-soft-on-ink">
-                  {s.body}
-                </p>
-                <ul data-station-item className="mt-4 flex flex-col gap-2 text-[14px] text-muted-on-ink">
-                  {s.points.map((p) => (
-                    <li key={p} className="flex gap-2.5">
-                      <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </li>
+          <div className="grid gap-20 md:gap-28">
+            {ORDER.map((k) => (
+              <Feature key={k} id={k} />
             ))}
-          </ol>
-        </div>
-
-        {/* Certificate: visual left, copy right */}
-        <div data-cert className="mt-[var(--section-y)] grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-20">
-          <InteractiveCard className="mx-auto w-full max-w-[540px] lg:-rotate-2">
-            <Certificate />
-          </InteractiveCard>
-          <div data-cert-copy>
-            <p className="font-mono text-[13px] uppercase tracking-[0.1em] text-signal">Certificates</p>
-            <h3 className="mt-5 max-w-[14ch] font-display text-[clamp(34px,3.8vw,56px)] font-bold leading-[1.0] tracking-[-0.035em]">
-              Finish the path. Earn the proof.
-            </h3>
-            <p className="mt-6 max-w-[30rem] text-[17px] leading-relaxed text-soft-on-ink">
-              Complete a training path and Ordanav issues a certificate with your name, the path you finished and your final
-              score. For families it&apos;s a milestone worth sharing. For organisations it&apos;s evidence that every
-              member of staff was trained, ready for auditors, insurers and funders.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <AssessLink mode="personal" variant="signal" arrow>
-                Start with step one
-              </AssessLink>
-            </div>
           </div>
         </div>
       </div>
     </section>
   );
 }
+
+function Feature({ id }: { id: Key }) {
+  const f = features[id];
+  return (
+    <article id={`f-${id}`} aria-labelledby={`f-${id}-title`} className="scroll-mt-[calc(var(--header-h)+2rem)]">
+      <p className="inline-block rounded-md bg-ink px-2.5 py-1 text-[13px] font-medium text-white">{f.name}</p>
+      <h3 id={`f-${id}-title`} className="mt-4 max-w-[26ch] font-display text-[clamp(1.5rem,2.4vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.03em]">
+        {f.title}
+      </h3>
+      <div className="mt-6 grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] xl:gap-10">
+        <div>
+          <p className="text-[16px] leading-relaxed text-body">{f.body}</p>
+          <ul className="mt-5 grid gap-2.5 text-[15px]">
+            {f.points.map((p) => (
+              <li key={p} className="flex gap-3">
+                <svg viewBox="0 0 16 16" className="mt-[3px] size-4 shrink-0 text-calm" aria-hidden="true">
+                  <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {p}
+              </li>
+            ))}
+          </ul>
+          {"soon" in f && (
+            <p className="mt-5 flex gap-3 text-[15px] text-muted">
+              <svg viewBox="0 0 16 16" className="mt-[3px] size-4 shrink-0" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+              {f.soon}
+            </p>
+          )}
+        </div>
+        <div>{VISUAL[id]}</div>
+      </div>
+    </article>
+  );
+}
+
+const VISUAL: Record<Key, React.ReactNode> = {
+  audit: (
+    <article className="tile" aria-label="Example audit section">
+      <div className="tile-band">
+        <span>Section D: User access management</span>
+        <span className="text-[12px] font-normal text-on-ink-muted">6 of 7 met</span>
+      </div>
+      <div className="tile-body grid gap-3">
+        <div>
+          <p className="font-medium">Do you enforce unique user IDs and strong passwords?</p>
+          <p className="mt-1 text-muted">Yes. Every account is named; MFA on all Microsoft 365 accounts.</p>
+          <p className="mt-2 inline-flex items-center gap-2 rounded-md border border-edge px-2 py-1 text-[12px]">
+            <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
+              <path d="M4 1.5h5l3 3v10H4z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+            </svg>
+            Access control policy.pdf
+          </p>
+        </div>
+        <div className="border-t border-rule pt-3">
+          <p className="font-medium">Are admin privileges limited to authorised people?</p>
+          <p className="mt-1 text-signal-deep">SolvvSpace review: two shared accounts hold admin rights. Action raised.</p>
+        </div>
+      </div>
+    </article>
+  ),
+  training: (
+    <article className="tile" aria-label="Example training path">
+      <div className="tile-band">
+        <span>Your training</span>
+        <span className="text-[12px] font-normal text-on-ink-muted">Yearly certificates</span>
+      </div>
+      <div className="tile-body">
+        <ol className="grid gap-0">
+          {[
+            ["Foundation", "8 courses and a checkpoint", "Certified until Dec 2027", "text-calm"],
+            ["Practitioner", "8 courses and a checkpoint", "5 of 8 courses", "text-muted"],
+            ["Advanced", "4 courses and a checkpoint", "Opens after Practitioner", "text-muted"],
+          ].map(([t, d, s, c]) => (
+            <li key={t} className="row items-center">
+              <span>
+                <span className="font-medium">{t}</span>
+                <span className="block text-[12px] text-muted">{d}</span>
+              </span>
+              <span className={`text-right ${c}`}>{s}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 text-[12px] font-medium text-muted">Role tracks</p>
+        <p className="mt-1.5 flex flex-wrap gap-1.5">
+          {["Finance and payments", "HR and recruitment", "Leaders and executives", "IT administrators", "Developers"].map((t) => (
+            <span key={t} className="rounded-md border border-edge px-2 py-0.5 text-[12px]">
+              {t}
+            </span>
+          ))}
+        </p>
+      </div>
+    </article>
+  ),
+  phishing: <SpotEmail />,
+  governance: (
+    <article className="tile" aria-label="Example policy register">
+      <div className="tile-band">Policies</div>
+      <div className="tile-body">
+        {[
+          ["Information security policy", "Director of operations", "Approved, review Oct 2027", "text-muted"],
+          ["Acceptable use policy", "Head of IT", "Review due this month", "text-signal-deep"],
+          ["Data protection policy", "Data protection lead", "Approved, review Mar 2027", "text-muted"],
+          ["Bring your own device", "Head of IT", "Draft", "text-muted"],
+        ].map(([p, o, s, c]) => (
+          <div key={p} className="row">
+            <span>
+              {p}
+              <span className="block text-[12px] text-muted">{o}</span>
+            </span>
+            <span className={`text-right ${c}`}>{s}</span>
+          </div>
+        ))}
+      </div>
+    </article>
+  ),
+  incidents: (
+    <article className="tile" aria-label="Example incident playbook">
+      <div className="tile-band">
+        <span>Mailbox compromise</span>
+        <span className="text-[12px] font-normal text-on-ink-muted">41 h left to tell the ICO</span>
+      </div>
+      <div className="tile-body">
+        <ol className="grid gap-0">
+          {[
+            ["Reset the password and sign out every session", true],
+            ["Remove forwarding rules and new MFA methods", true],
+            ["Find out what was sent and read", true],
+            ["Decide whether personal data was involved", false],
+            ["Tell the people affected, and the ICO if required", false],
+          ].map(([t, d], i) => (
+            <li key={String(t)} className="row items-center !justify-start gap-3">
+              <span
+                className={`grid size-5 shrink-0 place-items-center rounded-full text-[11px] ${d ? "bg-calm text-white" : "border border-edge text-muted"}`}
+                aria-label={d ? "Done" : "To do"}
+              >
+                {d ? (
+                  <svg viewBox="0 0 16 16" className="size-3" aria-hidden="true">
+                    <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                ) : (
+                  i + 1
+                )}
+              </span>
+              <span className={d ? "text-muted line-through decoration-edge" : ""}>{t}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </article>
+  ),
+  risk: (
+    <article className="tile" aria-label="Example risk register">
+      <div className="tile-band">
+        <span>Risk register</span>
+        <span className="text-[12px] font-normal text-on-ink-muted">Appetite: low for finance</span>
+      </div>
+      <div className="tile-body">
+        {[
+          ["Supplier payment fraud", "20", "Above appetite", "text-alarm"],
+          ["Unsupported finance server", "16", "Above appetite", "text-alarm"],
+          ["Laptop lost while travelling", "9", "Within appetite", "text-muted"],
+          ["Payroll system outage", "8", "Recover within 24 h", "text-muted"],
+        ].map(([r, n, s, c]) => (
+          <div key={r} className="row items-center">
+            <span>{r}</span>
+            <span className="flex items-center gap-3">
+              <span className={`text-right text-[12px] ${c}`}>{s}</span>
+              <span className="w-7 rounded bg-page py-0.5 text-center text-[12px] tabular-nums">{n}</span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </article>
+  ),
+};
