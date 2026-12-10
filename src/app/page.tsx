@@ -1,6 +1,6 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import { Hero } from "@/sections/Hero";
-import { BoardReport } from "@/sections/BoardReport";
+import { Hub } from "@/sections/Hub";
 import { Platform } from "@/sections/Platform";
 import { Assessment } from "@/sections/Assessment";
 import { Plans } from "@/sections/Plans";
@@ -13,7 +13,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <Hero />
-        <BoardReport />
+        <Hub />
         <Platform />
         <Assessment />
         <Plans />

@@ -13,7 +13,7 @@ export function OrdanavWordmark({ tone = "ink" }: { tone?: "ink" | "paper" }) {
   return (
     <span className="flex items-center gap-2.5">
       <OrdanavMark tone={tone} />
-      <span className="font-display text-[21px] font-bold tracking-[-0.02em]">Ordanav</span>
+      <span className="font-display text-[21px] font-extrabold tracking-[-0.02em]">Ordanav</span>
     </span>
   );
 }

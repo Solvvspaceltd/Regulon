@@ -7,15 +7,15 @@ export function SiteFooter() {
     <>
       <section aria-labelledby="close-title" className="px-[var(--gutter)] py-[var(--section-y)]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <h2 id="close-title" className="h-section max-w-[16ch]">
-            Know where you stand by next quarter.
+          <h2 id="close-title" className="h-section max-w-[18ch]">
+            Speak to SolvvSpace about Ordanav.
           </h2>
           <div className="flex flex-wrap gap-3">
             <a href={app.quote} className="btn btn-ink">
               Request a quote
             </a>
             <a href="#check" className="btn btn-line">
-              Check your readiness
+              Readiness assessment
             </a>
           </div>
         </div>
@@ -24,6 +24,9 @@ export function SiteFooter() {
         <div className="mx-auto grid max-w-[1240px] gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
           <div className="text-white">
             <OrdanavWordmark tone="paper" />
+            <p className="mt-4 max-w-[34rem] text-[13px] leading-relaxed text-on-ink-muted">
+              ISO/IEC 27001 is a standard of ISO and IEC. Cyber Essentials is a UK government scheme. CISM is a registered trademark of ISACA. Ordanav is aligned with recognised practice and is not certified, accredited or endorsed by these bodies.
+            </p>
             <p className="mt-4 max-w-[34rem] text-[14px] leading-relaxed text-on-ink">
               Security awareness, governance and management for organisations. A product of {company.legal}, {company.address}. Company number {company.number}. Registered with the Information Commissioner&apos;s Office, {company.ico}.
             </p>

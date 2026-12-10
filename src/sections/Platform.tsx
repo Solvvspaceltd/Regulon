@@ -33,10 +33,10 @@ export function Platform() {
   return (
     <section id="platform" aria-labelledby="platform-title" className="px-[var(--gutter)] py-[var(--section-y)]">
       <div className="mx-auto max-w-[1240px]">
-        <h2 id="platform-title" className="h-section max-w-[20ch]">
-          Six parts of one practice, sharing one set of records.
+        <h2 id="platform-title" className="h-section">
+          Platform
         </h2>
-        <p className="lede mt-5">A training gap shows up in the board report. A reported email becomes an incident in one step. A risk links to the control that reduces it.</p>
+        <p className="lede mt-4">Six integrated capabilities on a single record of your organisation&apos;s security position.</p>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
           <nav aria-label="Platform contents" className="hidden lg:block">
@@ -70,8 +70,15 @@ function Feature({ id }: { id: Key }) {
   const f = features[id];
   return (
     <article id={`f-${id}`} aria-labelledby={`f-${id}-title`} className="scroll-mt-[calc(var(--header-h)+2rem)]">
-      <p className="inline-block rounded-md bg-ink px-2.5 py-1 text-[13px] font-medium text-white">{f.name}</p>
-      <h3 id={`f-${id}-title`} className="mt-4 max-w-[26ch] font-display text-[clamp(1.5rem,2.4vw,2.125rem)] font-bold leading-[1.08] tracking-[-0.03em]">
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="rounded-md bg-ink px-2.5 py-1 text-[13px] font-medium text-white">{f.name}</p>
+        {f.frameworks.map((fw) => (
+          <p key={fw} className="rounded-md border border-edge px-2.5 py-1 text-[12px] text-body">
+            {fw}
+          </p>
+        ))}
+      </div>
+      <h3 id={`f-${id}-title`} className="mt-4 max-w-[26ch] font-display text-[clamp(1.5rem,2.4vw,2.125rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">
         {f.title}
       </h3>
       <div className="mt-6 grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] xl:gap-10">

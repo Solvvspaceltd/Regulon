@@ -53,16 +53,16 @@ export function Assessment() {
   return (
     <section id="check" aria-labelledby="check-title" className="bg-surface px-[var(--gutter)] py-[var(--section-y)]">
       <div className="mx-auto max-w-[1240px]">
-        <h2 id="check-title" className="h-section max-w-[18ch]">
-          How ready is your organisation?
+        <h2 id="check-title" className="h-section">
+          Readiness assessment
         </h2>
-        <p className="lede mt-5">
-          {total} questions about the controls that stop most attacks on small and mid-sized organisations. About three minutes, and free. Your score appears straight away, worked out in your browser. Nothing is sent unless you ask for the full report.
+        <p className="lede mt-4">
+          {total} questions on the controls that prevent the most common attacks. Scored in your browser; no data is sent unless you request the full report.
         </p>
 
         <article className="tile mt-12 max-w-[52rem]" style={{ "--fade": "2.5rem" } as React.CSSProperties} aria-label="Readiness check">
           <div className="tile-band">
-            <span>Readiness check</span>
+            <span>Readiness assessment</span>
             <span className="text-[12px] font-normal text-on-ink-muted">{finished ? "Your result" : `Question ${step + 1} of ${total}`}</span>
           </div>
           <div className="tile-body !px-6 !pt-6 md:!px-9 md:!pt-8">
@@ -83,7 +83,7 @@ export function Assessment() {
                 </div>
 
                 <fieldset className="mt-7">
-                  <legend ref={legendRef} tabIndex={-1} className="font-display text-[clamp(1.3rem,2vw,1.65rem)] font-bold leading-[1.2] tracking-[-0.02em] outline-none">
+                  <legend ref={legendRef} tabIndex={-1} className="font-display text-[clamp(1.3rem,2vw,1.65rem)] font-extrabold leading-[1.2] tracking-[-0.02em] outline-none">
                     {q.prompt}
                   </legend>
                   <div className="mt-5 grid gap-2">
@@ -142,13 +142,13 @@ export function Assessment() {
                       />
                     </svg>
                     <p className="absolute inset-0 flex flex-col items-center justify-center" aria-hidden="true">
-                      <span className="font-display text-[44px] font-bold leading-none tracking-[-0.04em]">{result.score}</span>
+                      <span className="font-display text-[44px] font-extrabold leading-none tracking-[-0.04em]">{result.score}</span>
                       <span className="mt-1 text-[12px] text-muted">out of 100</span>
                     </p>
                   </div>
                   <div>
                     <p className="text-[14px] font-medium text-signal-deep">Your indicative score</p>
-                    <h3 ref={resultRef} tabIndex={-1} className="mt-1 font-display text-[28px] font-bold tracking-[-0.025em] outline-none">
+                    <h3 ref={resultRef} tabIndex={-1} className="mt-1 font-display text-[28px] font-extrabold tracking-[-0.025em] outline-none">
                       {result.band.label}
                     </h3>
                     <p className="mt-2 max-w-[28rem] text-[15px] leading-relaxed text-body">
@@ -203,7 +203,7 @@ function FullReport({ answers }: { answers: Record<string, number> }) {
 
   return (
     <div className="mt-8 border-t border-rule pt-7">
-      <h4 className="font-display text-[21px] font-bold tracking-[-0.02em]">Get the full report by email</h4>
+      <h4 className="font-display text-[21px] font-extrabold tracking-[-0.02em]">Get the full report by email</h4>
       <p className="mt-1.5 text-[15px] leading-relaxed text-body">Your score by area and every fix, with a link to request a quote with your answers attached.</p>
       {state.kind === "sent" ? (
         <p role="status" className="mt-5 rounded-[var(--radius-control)] bg-calm-wash p-4 text-[15px] leading-relaxed">

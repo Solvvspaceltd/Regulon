@@ -2,7 +2,7 @@
  * Site content in one place.
  *
  * Everything here describes what the Ordanav platform does today. The
- * figures in tiles and the board report are an illustrative organisation,
+ * figures in the slideshow screens are an illustrative organisation,
  * labelled as an example wherever they appear. Real scores only ever come
  * from the readiness check, worked out from the visitor's own answers.
  *
@@ -36,17 +36,17 @@ export const app = {
 
 export const navLinks = [
   { id: "platform", label: "Platform" },
-  { id: "report", label: "Board report" },
+  { id: "management", label: "Security management" },
   { id: "plans", label: "Plans" },
-  { id: "check", label: "Readiness check" },
+  { id: "check", label: "Readiness assessment" },
 ];
 
 /* ------------------------------------------------------------------ */
-/* The example organisation shown in the hero and the board report.    */
+/* The example organisation shown in the slideshow.                    */
 /* ------------------------------------------------------------------ */
 
 export const report = {
-  title: "Board report",
+  title: "Security management report",
   period: "Quarter to 31 December",
   rows: [
     { label: "IT controls met", value: "31 of 38", tone: "plain" },
@@ -59,41 +59,6 @@ export const report = {
   ],
 } as const;
 
-/** The full report, as it appears in its own section. */
-export const fullReport = {
-  sections: [
-    {
-      area: "IT controls audit",
-      status: "31 of 38 controls met. Reviewed by SolvvSpace in November.",
-      actions: ["Apply critical updates within 14 days", "Turn on MFA for the two remaining shared mailboxes"],
-      tone: "signal",
-    },
-    {
-      area: "People",
-      status: "84% of staff hold a current Foundation certificate. Finance has the Finance and payments track due on 24 December.",
-      actions: ["Chase six overdue new starters"],
-      tone: "calm",
-    },
-    {
-      area: "Phishing",
-      status: "12 suspicious emails reported this month, all checked within the hour. One was a real attempt to divert a supplier payment, and was stopped.",
-      actions: [],
-      tone: "calm",
-    },
-    {
-      area: "Risk",
-      status: "14 risks on the register. Two sit above the appetite the board agreed: supplier payment fraud and an unsupported finance server.",
-      actions: ["Decide whether to fund replacing the finance server this quarter"],
-      tone: "alarm",
-    },
-    {
-      area: "Incidents and continuity",
-      status: "Incident plan tested on 3 October. Payroll can be back within 24 hours; two recovery actions are still open.",
-      actions: [],
-      tone: "calm",
-    },
-  ],
-} as const;
 
 /* ------------------------------------------------------------------ */
 /* The platform, feature by feature.                                   */
@@ -101,57 +66,74 @@ export const fullReport = {
 
 export const features = {
   audit: {
-    name: "IT audit controls",
-    title: "An IT controls audit with evidence behind every answer.",
-    body: "Your team works through the controls section by section, attaching policies and screenshots as they go. SolvvSpace reviews it with you, scores it, and publishes the actions that matter most.",
-    points: [
-      "Access, backups, patching, devices, incidents, suppliers and more",
-      "Evidence files kept in the United Kingdom",
-      "Reviewed and scored by SolvvSpace, not just a self-assessment",
-      "Actions carried straight into your board report",
-    ],
+    name: "IT controls audit",
+    title: "Evidence-based IT general controls assessment.",
+    body: "Eleven control areas, from user access and change management to network security, backups and finance systems. Each answer is supported by evidence and independently reviewed and scored by SolvvSpace.",
+    points: ["47 controls across 11 areas", "Evidence held in the United Kingdom", "Independent review and scoring", "Prioritised remediation actions"],
+    frameworks: ["Cyber Essentials", "ISO/IEC 27001 Annex A"],
   },
   training: {
     name: "Security awareness training",
-    title: "Training built on real situations, with certificates that mean something.",
-    body: "Short courses with exercises: spot the warning signs in an email, choose what to do when the chief executive calls. Each level ends in a checkpoint and a yearly certificate.",
-    points: [
-      "Foundation, Practitioner and Advanced levels",
-      "Role tracks for finance, HR, leaders, IT administrators and developers",
-      "Required training by department, with due dates and reminders",
-      "Team progress your managers can see at a glance",
-    ],
+    title: "Security awareness training with annual certification.",
+    body: "Three progressive levels and five role-based tracks, each concluding with a checkpoint assessment and a certificate valid for twelve months.",
+    points: ["Foundation, Practitioner and Advanced levels", "Tracks for finance, HR, executives, IT administrators and developers", "Assignment by department, with due dates and reminders", "Completion reporting for managers"],
+    frameworks: ["ISO/IEC 27001 A.6.3", "UK GDPR"],
   },
   phishing: {
-    name: "Phishing reports",
-    title: "One button in Outlook. Every report checked, and every reporter thanked.",
-    body: "Staff report a suspicious email from Outlook in one click. Ordanav checks it, tells them what it found and why, and gives your admins one place to deal with it, or to turn it into an incident.",
-    points: [
-      "Ordanav for Outlook, on desktop, web and mobile",
-      "An instant verdict with the warning signs explained",
-      "Admins triage reports and warn the organisation",
-    ],
-    soon: "Phishing simulations, with a lesson for anyone who clicks: coming in 2027.",
+    name: "Phishing defence",
+    title: "Outlook security add-in and phishing simulation.",
+    body: "Employees report suspicious email directly from Outlook. Each report is analysed, the reporter receives a verdict, and administrators manage reports centrally or escalate them as incidents.",
+    points: ["Outlook add-in for desktop, web and mobile", "Automated analysis with explained verdicts", "Central triage and escalation"],
+    soon: "Phishing simulation with just-in-time training: available 2027.",
+    frameworks: ["NCSC guidance"],
   },
   governance: {
     name: "Governance",
-    title: "Who is responsible, which policies apply, and how much risk you'll accept.",
-    body: "A security charter, named roles, policies with review dates, and a risk appetite agreed by your board. The things an auditor or funder asks for first, in one place.",
-    points: ["Charter and named roles", "Policies with owners and review dates", "Risk appetite agreed by leadership"],
+    title: "Security governance and management reporting.",
+    body: "A security charter, defined roles and responsibilities, a policy register with review cycles, and a risk appetite approved by leadership, reported to leadership each quarter.",
+    points: ["Charter, roles and responsibilities", "Policy register with owners and review dates", "Quarterly security management report"],
+    frameworks: ["CISM-aligned", "ISO/IEC 27001 clause 5"],
   },
   incidents: {
-    name: "Incidents",
-    title: "When something goes wrong, a plan that tells everyone what to do.",
-    body: "Step-by-step playbooks for the incidents that hit organisations most, a timeline of every decision, and the 72-hour clock for telling the ICO when personal data is involved.",
-    points: ["Playbooks for phishing, ransomware, lost devices and more", "The ICO 72-hour clock", "Tabletop exercises to test the plan"],
+    name: "Incident response",
+    title: "Incident response with regulatory deadlines built in.",
+    body: "Playbooks for the most common incident types, a decision timeline for every incident, and the 72-hour notification window for personal data breaches.",
+    points: ["Playbooks for phishing, ransomware, account compromise and device loss", "72-hour ICO notification tracking", "Tabletop exercises"],
+    frameworks: ["UK GDPR Article 33", "NCSC guidance"],
   },
   risk: {
-    name: "Risks and continuity",
-    title: "Risks scored against your appetite, and a plan to keep going.",
-    body: "A risk register that shows which risks sit above what your board will accept, and a continuity plan built from how quickly each service needs to be back.",
-    points: ["Risk register with the money view", "Business impact analysis and recovery objectives", "Continuity plan and tests"],
+    name: "Risk and continuity",
+    title: "Risk management and business continuity.",
+    body: "A risk register assessed against approved appetite, business impact analysis with recovery objectives, and continuity plans that are exercised and reviewed.",
+    points: ["Risk register with financial impact", "Business impact analysis and recovery objectives", "Continuity plans and exercises"],
+    frameworks: ["CISM-aligned", "ISO/IEC 27001 clause 6.1"],
   },
 } as const;
+
+/** The security management hub: what sits at the centre, and what it delivers. */
+export const hub = {
+  title: "Security management",
+  lede: "One programme at the centre, delivering every control, record and report your organisation is accountable for.",
+  nodes: [
+    { name: "IT controls audit", detail: "47 controls, reviewed" },
+    { name: "Security awareness", detail: "3 levels, 5 role tracks" },
+    { name: "Phishing defence", detail: "Outlook add-in and simulation" },
+    { name: "Governance", detail: "Charter, roles and policies" },
+    { name: "Management reporting", detail: "Quarterly security position" },
+    { name: "Risk management", detail: "Register against appetite" },
+    { name: "Incident response", detail: "Playbooks, 72-hour clock" },
+    { name: "Business continuity", detail: "Impact analysis, plans, tests" },
+  ],
+};
+
+/** Recognised practice the platform is built on. Named, not claimed as certification. */
+export const frameworks = [
+  { name: "ISO/IEC 27001:2022", note: "Information security management" },
+  { name: "Cyber Essentials", note: "UK government-backed technical controls" },
+  { name: "NCSC guidance", note: "UK National Cyber Security Centre" },
+  { name: "UK GDPR", note: "Data protection and breach notification" },
+  { name: "CISM practice", note: "Governance, risk, programme and incident management" },
+];
 
 /* ------------------------------------------------------------------ */
 /* Readiness check                                                     */
@@ -164,10 +146,10 @@ export { band, orgQuestions, type Option, type Question } from "./quick-check";
 /* ------------------------------------------------------------------ */
 
 export const startSteps = [
-  { title: "Request a quote", body: "Tell us about your organisation. SolvvSpace replies with a quote for your size and plan, usually within two working days." },
-  { title: "Pay the invoice", body: "By bank transfer. As soon as payment arrives, we set up your organisation and send you a link to sign in." },
-  { title: "Invite your team", body: "Add people and departments, choose the training each one needs, and give staff the Outlook add-in." },
-  { title: "Audit, review, report", body: "Complete the audit, SolvvSpace reviews it with you, and your board report stays current from then on." },
+  { title: "Quotation", body: "Issued by SolvvSpace for your organisation's size and plan, normally within two working days." },
+  { title: "Invoice and set-up", body: "Payment by bank transfer. Your organisation is provisioned on receipt." },
+  { title: "Deployment", body: "People, departments, training assignments and the Outlook add-in." },
+  { title: "Assessment and reporting", body: "Controls audit, independent review and quarterly security management reporting." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -176,40 +158,26 @@ export const startSteps = [
 
 export type PlanKey = "bronze" | "silver" | "gold";
 
-export const plans: { key: PlanKey; name: string; who: string }[] = [
-  { key: "bronze", name: "Bronze", who: "Getting the basics on record" },
-  { key: "silver", name: "Silver", who: "Good habits across every team and role" },
-  { key: "gold", name: "Gold", who: "Reporting to a board, auditors or funders" },
-];
-
-export const planRows: { group: string; rows: { label: string; on: PlanKey[] }[] }[] = [
+export const plans: { key: PlanKey; name: string; who: string; adds: string[]; from?: string }[] = [
   {
-    group: "Assess",
-    rows: [
-      { label: "IT controls audit, reviewed and scored by SolvvSpace", on: ["bronze", "silver", "gold"] },
-      { label: "Evidence uploads, held in the UK", on: ["bronze", "silver", "gold"] },
-    ],
+    key: "bronze",
+    name: "Bronze",
+    who: "Foundational assurance",
+    adds: ["IT controls audit with independent review", "Foundation level training and certification", "Outlook security add-in", "Training assignment and reminders"],
   },
   {
-    group: "People",
-    rows: [
-      { label: "Foundation level: 8 courses and a certificate", on: ["bronze", "silver", "gold"] },
-      { label: "Practitioner level: 8 courses and a certificate", on: ["silver", "gold"] },
-      { label: "Role tracks: finance, HR, leaders, IT administrators, developers", on: ["silver", "gold"] },
-      { label: "Advanced level: 4 courses and a certificate", on: ["gold"] },
-      { label: "Required training by department, due dates and reminders", on: ["bronze", "silver", "gold"] },
-      { label: "Ordanav for Outlook: report suspicious emails", on: ["bronze", "silver", "gold"] },
-    ],
+    key: "silver",
+    name: "Silver",
+    who: "Organisation-wide awareness",
+    from: "Bronze",
+    adds: ["Practitioner level training and certification", "Five role-based training tracks"],
   },
   {
-    group: "Govern and respond",
-    rows: [
-      { label: "Governance: charter, roles, policies and risk appetite", on: ["gold"] },
-      { label: "Board report", on: ["gold"] },
-      { label: "Risk register scored against your appetite", on: ["gold"] },
-      { label: "Incident response, the ICO clock and tabletop exercises", on: ["gold"] },
-      { label: "Business continuity: impact analysis, plan and tests", on: ["gold"] },
-    ],
+    key: "gold",
+    name: "Gold",
+    who: "Governance and management assurance",
+    from: "Silver",
+    adds: ["Advanced level training and certification", "Governance and security management reporting", "Risk register", "Incident response", "Business continuity"],
   },
 ];
 
@@ -218,8 +186,8 @@ export const planRows: { group: string; rows: { label: string; on: PlanKey[] }[]
 /* ------------------------------------------------------------------ */
 
 export const trust = [
-  { title: "Held in the United Kingdom", body: "Your organisation's records, evidence and reported emails are stored in the UK, backups included." },
-  { title: "SolvvSpace sees only what you send", body: "Your audit once you submit it, and a reported email only if an admin sends it to us." },
-  { title: "Reported emails don't linger", body: "The email and its contents are deleted after 90 days. Who reported it, when, and the outcome remain." },
-  { title: "No passwords to steal", body: "People sign in with a one-time code to their work email, or their Microsoft account." },
+  { title: "UK data residency", body: "Records, evidence and reported email are stored in the United Kingdom, including backups." },
+  { title: "Tenant isolation", body: "Each organisation's data is separated at database level." },
+  { title: "Limited retention", body: "Reported email content is deleted after 90 days." },
+  { title: "Passwordless sign-in", body: "One-time codes or Microsoft account sign-in." },
 ];

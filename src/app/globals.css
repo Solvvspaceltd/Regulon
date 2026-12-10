@@ -3,7 +3,7 @@
 /* ------------------------------------------------------------------
    Design tokens. The whole site is themed from here.
    Cool light page, white tiles with a clear edge, ink navy for names and
-   the board report, amber reserved for the brand mark and the few things
+   the security management hub, amber reserved for the brand mark and the few things
    that need attention.
    ------------------------------------------------------------------ */
 @theme {
@@ -27,8 +27,15 @@
   --color-alarm-ink: #7a1a12;
   --color-alarm-wash: #fdecea;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bronze: #a8693c;
+  --color-bronze-soft: #d9a77c;
+  --color-silver: #8c99a6;
+  --color-silver-soft: #c8d1d9;
+  --color-gold: #c99a2e;
+  --color-gold-soft: #e8c96a;
 
   --radius-tile: 0.75rem;
   --radius-control: 0.625rem;
@@ -188,7 +195,7 @@ body {
 
   .h-section {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 800;
     font-size: clamp(2rem, 4vw, 3.25rem);
     line-height: 1.02;
     letter-spacing: -0.035em;
@@ -210,4 +217,29 @@ body {
 .bar-fill {
   transform-origin: left;
   animation: fill-in 1.1s var(--ease-out-expo) both;
+}
+
+/* A pulse travelling out along each link in the security management diagram. */
+@keyframes hub-pulse {
+  from {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 8;
+    opacity: 0;
+  }
+}
+.hub-pulse {
+  stroke-dashoffset: 100;
+  animation: hub-pulse 4s var(--ease-out-expo) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub-pulse {
+    animation: none;
+    opacity: 0;
+  }
 }

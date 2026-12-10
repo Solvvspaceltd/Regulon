@@ -5,8 +5,8 @@ export function Start() {
   return (
     <section id="start" aria-labelledby="start-title" className="bg-surface px-[var(--gutter)] py-[var(--section-y)]">
       <div className="mx-auto max-w-[1240px]">
-        <h2 id="start-title" className="h-section max-w-[18ch]">
-          From a quote to your first board report.
+        <h2 id="start-title" className="h-section">
+          Onboarding
         </h2>
         <ol className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-tile)] border border-edge bg-edge md:grid-cols-2 lg:grid-cols-4">
           {startSteps.map((s, i) => (
@@ -20,8 +20,8 @@ export function Start() {
           ))}
         </ol>
 
-        <h2 id="data-title" className="mt-24 font-display text-[clamp(1.5rem,2.4vw,2.125rem)] font-bold tracking-[-0.03em]">
-          Your data
+        <h2 id="data-title" className="mt-24 font-display text-[clamp(1.5rem,2.4vw,2.125rem)] font-extrabold tracking-[-0.03em]">
+          Data protection
         </h2>
         <ul aria-labelledby="data-title" className="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2">
           {trust.map((t) => (
